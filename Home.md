@@ -1,1 +1,1 @@
-Welcome to the corsocpp_tp_2024 wiki!
+Benvenuta/o al corso di approfondimento linguaggi e framework 2024!
