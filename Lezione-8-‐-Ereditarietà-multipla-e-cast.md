@@ -122,7 +122,7 @@ class Lecturer : public virtual Employee
 (...)
 };
 ```
-mentre quella di **Reseracher** diventerà:
+mentre quella di **Researcher** diventerà:
 
 ```cpp
 (...)
@@ -132,9 +132,9 @@ class Researcher : public virtual Employee
 };
 ```
 
-Se proviamo a compilare nuovamente otteniamo nuovamente un errore, questa volta perché non esiste un costruttore di *default* di **Employee** (un costruttore che non richiede parametri). Il motivo è che il costruttore di **LecturerResearcher** vuole questo costruttore per poter inizializzare **Employee**... ma non ci sono già i costruttori di **Lecturer** e di **Researcher** che chiamano il costruttore di **Employee**?
+Se riproviamo a compilare otteniamo nuovamente un errore, questa volta perché non esiste un costruttore di *default* di **Employee** (un costruttore che non richiede parametri). Il motivo è che il costruttore di **LecturerResearcher** vuole questo costruttore per poter inizializzare **Employee**... ma non ci sono già i costruttori di **Lecturer** e di **Researcher** che chiamano il costruttore di **Employee**?
 
-Putroppo nella nuova situazione (in **LecturerResearcher**) no! Consideriamo innanzitutto la situazione che si è venuta a creare con la derivazione *virtual*. In memoria, per ogni istanza di **LecturerResearcher** abbiamo la seguente situazione:
+Purtroppo nella nuova situazione (in **LecturerResearcher**) no! Consideriamo innanzitutto la situazione che si è venuta a creare con la derivazione *virtual*. In memoria, per ogni istanza di **LecturerResearcher** abbiamo la seguente situazione:
 ```
 +---------------------+                           
 | LecturerResearcher  |                           
